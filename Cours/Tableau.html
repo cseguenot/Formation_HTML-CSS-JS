@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <meta charset="utf-8" />
+   <title></title>
+   <style type="text/css">
+      div { margin: 0 0 2em 1em }
+      thead {
+         background-color: #ddeeff; /* couleur de fond de l'en-tête */
+      }
+
+      caption {
+         caption-side: bottom; /* Légende au-dessous du tableau */
+      }
+
+      table {
+         border-collapse: collapse; /* suppression des espaces entre cellules */
+      }
+
+      td, th {
+         border: 1px solid blue; /* bordures des cellules */
+         padding: 3px 5px; /* marges internes des cellules */
+      }
+
+      #tab2 {
+         table-layout: fixed;
+         width: 300px;
+      }
+
+      #tab2 tbody {
+         display: inline-block; /* nécessaire pour fixer une hauteur maxi */
+         max-height: 100px;
+         width: 317px;  /* la barre de défilement fait 17px de large */
+         overflow-y: scroll; /* défilement vertical si le contenu excède la hauteur */
+      }
+
+      #tab2 th, #tab2 td {
+         width: 100px;
+         box-sizing: border-box; /* la largeur comprend ainsi la marge interne et la bordure */
+      }
+   </style>
+</head>
+<body>
+   <div>
+      <table>
+         <!--Titre ou légende (par défaut affiché au-dessus du tableau-->
+         <caption>Tableau sans espaces entre cellules</caption>
+
+         <!--En-tête-->
+         <thead>
+            <tr><th>Element</th><th>Description</th></tr>
+         </thead>
+
+         <!--Corps-->
+         <tbody>
+            <tr><td>table</td><td>Le tableau</td></tr>
+            <tr><td>caption</td><td>Titre ou légende du tableau</td></tr>
+            <tr><td>thead</td><td>L’en-tête du tableau</td></tr>
+            <tr><td>tbody</td><td>Le corps du tableau</td></tr>
+            <!--<tr><td>tr</td><td>Une ligne de tableau (contient des éléments th ou td)</td></tr>
+         <tr><td>th</td><td>Une cellule de tableau de type en-tête</td></tr>
+         <tr><td>td</td><td>Une cellule de tableau</td></tr>-->
+         </tbody>
+
+         <!--Pied-->
+         <tfoot>
+            <tr><td>tfoot</td><td>Le pied du tableau</td></tr>
+         </tfoot>
+      </table>
+   </div>
+   <div>
+      <table id="tab2">
+         <caption>Tableau dont le corps défile verticalement</caption>
+         <thead>
+            <tr>
+               <th>A</th>
+               <th>B</th>
+               <th>C</th>
+            </tr>
+         </thead>
+         <tbody>
+            <tr> <td>A0</td> <td>B0</td> <td>C0</td> </tr>
+            <tr> <td>A1</td> <td>B1</td> <td>C1</td> </tr>
+            <tr> <td>A2</td> <td>B2</td> <td>C2</td> </tr>
+            <tr> <td>A3</td> <td>B3</td> <td>C3</td> </tr>
+            <tr> <td>A4</td> <td>B4</td> <td>C4</td> </tr>
+            <tr> <td>A5</td> <td>B5</td> <td>C5</td> </tr>
+            <tr> <td>A6</td> <td>B6</td> <td>C6</td> </tr>
+            <tr> <td>A7</td> <td>B7</td> <td>C7</td> </tr>
+            <tr> <td>A8</td> <td>B8</td> <td>C8</td> </tr>
+            <tr> <td>A9</td> <td>B9</td> <td>C9</td> </tr>
+            <tr> <td>A10</td><td>B10</td><td>C10</td> </tr>
+         </tbody>
+      </table>
+   </div>
+</body>
+</html>

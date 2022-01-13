@@ -1,0 +1,70 @@
+
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Document</title>
+   <style> 
+      div {
+         border: 1px solid blue;
+      }
+
+      p {
+         border: 1px dashed green;
+         margin-left:0.5rem;
+         font-size:1.4rem
+      }
+
+      .image-fond {
+         line-height:4em;
+         text-align:center;
+         border: 1px solid orange;
+         background-image: url("Images/water.jpg"); /* image de fond */
+         background-size:cover; /* le fond couvre la surface de l'elt */
+      }      
+   </style>  
+</head>
+<body>
+   <h1 class="image-fond">Techniques de positionnement adaptatif d'une image et de textes</h1>
+   <h3>inline-block</h3>
+   <div style="text-align: center;">
+      <img style="vertical-align:middle;" src="https://bureautique-efficace.com/mautic/media/images/3182db39812cedc0981f9ae8007d74b2.png" />
+      <p style="display: inline-block; text-align: left; vertical-align: middle;">
+         Le paragraphe de texte est simplement modifié en bloc en ligne.<br>
+         Il s'affiche sous l'image dès que la phrase la plus longue ne tient plus en largeur.<br>
+         Le conteneur doit spécifier un alignement du texte centré pour que l'image soit centrée horizontalement.<br/>
+         Spécifier un alignement vertical sur l'image et le texte pour les aligner correctement.
+      </p>
+   </div>
+
+   <h3>Flexbox</h3>
+   <div style="display:flex; flex-wrap:wrap; justify-content: center; align-items:center;">
+      <img src="https://bureautique-efficace.com/mautic/media/images/3182db39812cedc0981f9ae8007d74b2.png";/>
+      <p>L’image et le texte n'ont aucune taille spécifiée ni style de positionnement.<br/>
+         L'image garde sa taille d'origine quelle que soit la largeur de la fenêtre.<br/>
+         Le paragraphe de texte s'affiche sous l'image dès que sa ligne la plus longue ne tient plus en largeur.<br/>
+      </p> 
+   </div> 
+
+   <h3>Flexbox + unités vw</h3>
+   <div style="display:flex; flex-wrap:wrap; justify-content:space-evenly; align-items:flex-start;">
+      <img src="https://bureautique-efficace.com/mautic/media/images/3182db39812cedc0981f9ae8007d74b2.png"/>
+      <p style="min-width:80vw;">
+         L'image n'a aucune taille spécifiée<br/>
+         Le paragraphe de texte a une largeur minimale de 80% du viewport (=page)<br>
+         Espace horizontal uniforme autour de l'image et du paragraphe<br>
+         Alignement vertical du paragraphe en haut.<br>
+      </p> 
+   </div>   
+
+   <h3>Grille</h3>
+   <div style="display: grid; grid-template-columns: 1fr 2fr;">
+      <img style="grid-row:span 3; justify-self:end" src="https://bureautique-efficace.com/mautic/media/images/3182db39812cedc0981f9ae8007d74b2.png" />
+      <p style="align-self:flex-start">Un texte sur la première ligne dont le contenu est aligné verticalement au début</p>
+      <p style="align-self:center">Un texte sur la deuxième ligne dont le contenu est aligné verticalement au centre</p>
+      <p style="align-self:flex-end">Un texte sur la troisième ligne dont le contenu est aligné verticalement à la fin</p>
+   </div>
+
+</body>
+</html> 

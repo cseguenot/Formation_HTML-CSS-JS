@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <meta charset="utf-8" />
+   <title>Tableau</title>
+   <style type="text/css">
+      /* Styles pour l'en-tête et le pied */
+      thead, tfoot {
+         background-color:#cccccc;
+         font-weight:bold;
+         font-size:1.2em;
+         text-align:right;
+      }
+
+      /* Style pour toutes le corps du tableau */
+      tbody {
+         background-color: #eeeeee;
+         font-family:calibri;
+         text-align:right;
+      }
+
+      /* Style pour toutes les cellules */
+      th, td {
+         padding:5px;
+         min-width:60px
+      }
+
+      /* Style pour les cellules de la 2ème et dernière colonne
+         NB/ tbody empêche que le mot Total soit aligné à gauche dans le pied
+      */
+      th:nth-child(2), tbody td:nth-child(2) {
+         text-align: left;
+      }
+
+      td:last-child {
+         background-color:#cccccc;
+         font-weight:bold;
+      }
+   </style>
+</head>
+<body>
+
+   <table>
+      <thead>
+         <tr><th>Référence</th><th>Désignation</th><th>PU</th><th>Qté</th><th>Total</th></tr>
+      </thead>
+      <tbody>
+         <tr><td>425641</td><td>Papier peint</td><td>9.50</td><td>5</td><td>47.50</td></tr>
+         <tr><td>549563</td><td>Colle papier peint</td><td>3.50</td><td>1</td><td>3.50</td></tr>
+         <tr><td>756945</td><td>Frise</td><td>6.00</td><td>2</td><td>12.00</td></tr>
+      </tbody>
+      <tfoot>
+         <tr><td colspan="4">Total</td><td>63.00</td></tr>
+      </tfoot>
+   </table>
+
+</body>
+</html>

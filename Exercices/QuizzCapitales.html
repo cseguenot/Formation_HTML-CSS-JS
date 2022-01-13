@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <meta charset="utf-8" />
+   <title></title>
+</head>
+<body>
+   <script>
+      const capitales = [
+         ["Albanie", "Tirana"],
+         ["Allemagne", "Berlin"],
+         ["Andorre", "Andorre-la-Vieille"],
+         ["Autriche", "Vienne"],
+         ["Belgique", "Bruxelles"],
+         ["Biélorussie", "Minsk"],
+         ["Bosnie-Herzégovine", "Sarajevo"],
+         ["Bulgarie", "Sofia"],
+         ["Chypre", "Nicosie"],
+         ["Croatie", "Zagreb"]];
+
+      function PoserQuestion(p) {
+         let res = 0;
+         const rep = prompt("Quelle est la capitale du pays suivant ?\n" + capitales[p][0]);
+
+         if (rep != null && rep.toLowerCase() === capitales[p][1].toLowerCase()) {
+            alert("\u2714 Bravo !");
+            res = 1;
+         }
+         else if (rep == null) {
+            res= null;
+         }
+         else {
+            alert("\u2717 Mauvaise réponse. La réponse était : " + capitales[p][1]);
+         }
+
+         // Supprime l'item du tableau
+         capitales.splice(p, 1);
+
+         return res;
+      }
+
+      function Jouer() {
+         let cpt = 0;
+         let cptBonnesRep = 0;
+         let rep = 0;
+
+         while (rep != null && capitales.length > 0) {
+            let rd = Math.floor(Math.random() * capitales.length);
+            rep = PoserQuestion(rd);
+
+            cpt++;
+            if (rep != null) cptBonnesRep += rep;
+         }
+
+         alert(`Vous avez donné ${cptBonnesRep} bonnes réponses sur ${cpt}`);
+      }
+
+      Jouer();
+   </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <meta charset="utf-8" />
+   <title>Position</title>
+   <style>
+      div {
+         border : 1px solid;
+         position:relative;
+      }
+      #conteneur {
+         height:200px; width:500px
+      }
+      #div1 {
+         border-color:blue;
+         top:120px; left:0px;
+      }
+      #div2 {
+         border-color:yellow;
+         top:0px; left:30px;
+      }
+      #div3 {
+         border-color:orange;
+         top:0px; left:50px;
+      }
+      #div4 {
+         border-color:lightgreen;
+         top:20px; left:0px;
+      }
+   </style>
+</head>
+<body>
+   <div id="conteneur">
+      <div>La div principale n'est pas positionnée. C'est un simple conteneur permettant de mieux visualiser les positions de ses enfants</div>
+      <div id="div1">1</div>
+      <div id="div2">2</div>
+      <div id="div3">3</div>
+      <div id="div4">4</div>
+   </div>
+</body>
+</html>

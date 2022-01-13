@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <meta charset="utf-8" />
+   <title>Formulaire</title>
+   <style>
+      label {
+         display: inline-block; /* permet de fixer une largeur et ainsi d'aligner les elts */
+         border: thin dashed;
+         width: 120px;
+         text-align: right;
+      }
+
+      /* Champs obligatoires */
+      input:required {
+         border:thin solid;
+         background-color:#ffeedd;
+      }
+      /* autre technique : afficher une astérisque après la zone*/
+      .oblig::after {
+         content:"*";
+         color:red;
+      }
+
+      input[type="submit"] {
+         font-size: 1.2em;
+         background-color: powderblue;
+         padding: 5px 10px 5px 10px;
+         border: 1px solid;
+      }
+      form div {
+         line-height:2em;
+      }
+   </style>
+</head>
+<body>
+   <form method="post" action="uneaction">
+      <fieldset>
+         <div class="oblig">
+            <label for="Mail">Adresse email</label>
+            <input type="email" id="Mail" required />
+         </div>
+         <div>
+            <label for="Pass">Mot de passe</label>
+            <input type="password" id="Pass" pattern="^(?=.*\d)(?=.*[A-Z])[0-9a-zA-Z]{8,}$" required />
+            <span>(au moins 8 caractères dont un chiffre et une majuscule)</span>
+         </div>
+         <div>
+            <label for="FirstName">Nom</label>
+            <input type="text" id="FirstName" autofocus required />
+            <!--</div>
+            <div>-->
+            <label for="LastName">Prénom</label>
+            <input type="text" id="LastName" required />
+         </div>
+         <div>
+            <!-- Les 2 boutons radio doivent avoir le même nom pour
+               qu'un seul d'entre eux soit cochable -->
+            <label>Sexe</label>
+            <label for="GenderM">Masculin</label>
+            <input type="radio" id="GenderM" name="Gender" value="M" checked />
+            <label for="GenderF">Féminin</label>
+            <input type="radio" id="GenderF" name="Gender" value="F" />
+         </div>
+         <div>
+            <label for="Birthday">Date de naissance</label>
+            <input type="date" id="Birthday" required />
+         </div>
+         <div>
+            <label for="Photo">Photo</label>
+            <!-- Affiche un bouton Parcourir qui ouvre une boîte de dialogue de sélection
+                 de fichier, ainsi que le chemin du fichier sélectionné -->
+            <input type="file" id="Photo" />
+            <!-- Affiche une barre de progression pour l'envoi du fichier -->
+            <progress if="fileProgress" max="100" value="33"></progress>
+         </div>
+         <div>
+            <label></label>
+            <input type="submit" value="Envoyer" />
+         </div>
+      </fieldset>
+   </form>
+
+   <form>
+      <fieldset>
+         <!-- regroupe des elts de formulaire -->
+         <legend>Adresse</legend> <!-- Titre du groupe -->
+         <div>
+            <label for="Num">Numéro</label>
+            <input type="number" id="Num" min="1" max="999" />
+         </div>
+         <div>
+            <label for="Street">Rue</label>
+            <input type="text" id="Street" />
+         </div>
+         <div>
+            <label for="Zipcode">Code postal</label>
+            <input type="text" id="Zipcode" />
+         </div>
+         <div>
+            <label for="City">Ville</label>
+            <input type="text" id="City" size="50" />
+         </div>
+         <div>
+            <label for="Country">Pays</label>
+            <select id="Country">
+               <optgroup label="Europe">
+                  <option value="FRA" selected>France</option>
+                  <option value="ESP">Espagne</option>
+                  <option value="ITA">Italie</option>
+                  <option value="GBR">Royaume-Uni</option>
+               </optgroup>
+               <optgroup label="Amérique du Nord">
+                  <option value="CAN">Canada</option>
+                  <option value="USA">États-Unis</option>
+               </optgroup>
+               <optgroup label="Asie">
+                  <option value="RPC">Chine</option>
+                  <option value="JPN">Japon</option>
+               </optgroup>
+            </select>
+         </div>
+      </fieldset>
+
+      <fieldset>
+         <legend>Divers</legend>
+         <div>
+            <!-- N° de tel de 10 à 12 caractères, affiché dans une zone de 17 caractères -->
+            <label for="PhoneNumber">N° de téléphone</label>
+            <input type="tel" id="PhoneNumber" placeholder="ex : +33123456789"
+                   minlength="10" maxlength="12" size="17" />
+         </div>
+         <div>
+            <label for="SiteUrl">Site web</label>
+            <input type="url" id="SiteUrl" size="100"
+                   pattern="^(https?|ftp)://[^\s/$.?#].[^\s]*$" />
+         </div>
+         <div>
+            <label for="PreferedColor">Couleur préférée</label>
+            <input type="color" id="PreferedColor" />
+         </div>
+         <div>
+            <label for="Volume">Volume</label>
+            <input type="range" id="Volume" min="1" max="5" step="1" />
+         </div>
+         <div>
+            <label for="Search1">Recherche</label>
+            <input type="search" id="Search1" />
+         </div>
+         <div>
+            <label for="Comment">Commentaire</label>
+            <textarea id="Comment" rows="3" cols="30" maxlength="100"
+                      required placeholder="saisissez un commentaire ici"></textarea>
+         </div>
+      </fieldset>
+
+      <fieldset>
+         <legend>Dates et heures</legend>
+         <div>
+            <label>Date</label><input type="date" />
+         </div>
+         <div>
+            <!-- datetime-local n'est pas pris en charge par Firefox ni Safari -->
+            <label>Date et heure locale</label><input type="datetime-local" />
+         </div>
+         <div>
+            <label>Mois et année</label><input type="month" />
+         </div>
+         <div>
+            <label>Heure</label><input type="time" />
+         </div>
+         <div>
+            <label>N° de semaine et année</label><input type="week" />
+         </div>
+      </fieldset>
+   </form>
+</body>
+</html>

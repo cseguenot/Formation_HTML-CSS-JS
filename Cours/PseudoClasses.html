@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <meta charset="utf-8" />
+   <title>Pseudo-classes</title>
+   <style>
+      /* Champs obligatoires */
+      input:required {
+         border : thin solid;
+         background-color: #ffeedd;
+      }
+
+      /* champs avec valeur valide */
+      input:valid {
+         border-color:lightgreen;
+         background-color:#eeffdd;
+      }
+
+      /* Items de listes impairs */
+      li:nth-child(2n+1) { color:blue; }
+
+      /* Au survol d'un élément par la souris */
+      .survol:hover { border: thin dashed blue; }
+   </style>
+</head>
+<body>
+   <div>
+      <label for="Mail">Adresse email</label>
+      <input type="email" id="Mail" required />
+   </div>
+
+   <ul class="survol">
+      <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+      <li>Item 4</li>
+      <li>Item 5</li>
+   </ul>
+</body>
+</html>

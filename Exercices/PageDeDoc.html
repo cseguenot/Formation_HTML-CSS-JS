@@ -1,0 +1,248 @@
+﻿<!DOCTYPE HTML>
+<html lang="fr" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <title>Page de doc</title>
+   <meta name="description" content="page de doc sur CSS" />
+   <meta charset="utf-8" />
+   <style>
+      .masque {
+         visibility: collapse;
+      }
+   </style>
+</head>
+
+<body>
+   <h1>1	Syntaxe CSS</h1>
+   <p>CSS est un langage riche. Nous ne verrons dans ce cours que les concepts de base. Pour découvrir tous les concepts, cette page de documentation Mozilla est un bon point de départ.</p>
+   <h2>1.1	Les règles CSS</h2>
+   <h3>1.1.1	Syntaxe de base</h3>
+   La syntaxe de base pour définir des styles CSS est la suivante :
+   <code>
+      <pre>
+      sélecteur {
+         propriété1: valeur1;
+         propriété2: valeur2;
+         propriété3: valeur3;
+      }
+      </pre>
+   </code>
+   <p>Ce bloc est appelé une « règle CSS ».</p>
+   <p>
+      Le sélecteur permet de sélectionner les éléments html auxquels les styles s’appliquent.
+      Chaque couple « propriété : valeur » définit un style.
+   </p>
+   <p>
+      Voici un exemple concret, dans lequel on met tous les titres de niveau 1 en souligné et en majuscules :
+   </p>
+   <code>
+      <pre>
+      h1 {
+      text-decoration:underline;
+      text-transform:uppercase;
+      }
+      </pre>
+   </code>
+   <p>Quelques caractéristiques des règles CSS :</p>
+   <ul>
+      <li>Le sélecteur n’est pas forcément un nom de balise html, comme nous le verrons plus loin.</li>
+      <li>Toutes les propriétés CSS ne concernent pas tous les éléments HTML. La documentation de référence permet de savoir à quels éléments une propriété s’applique.</li>
+      <li>Si une règle applique un style à un élément qui ne le prend pas en charge, ou si elle définit une valeur incorrecte, le style est simplement ignoré.</li>
+   </ul>
+   <h3>1.1.2	Syntaxe raccourcie</h3>
+   <p>
+      Certains concepts comme la police, les bordures, les marges, l’image de fond...etc. sont décrits par plusieurs propriétés. Par exemple, la police est décrite par une famille, une taille, un poids, un style...etc. Au lieu d’affecter une valeur à chacune de ces propriétés séparément, on peut utiliser une syntaxe raccourcie comme le montre l’exemple suivant :
+      Syntaxe ordinaire	Syntaxe raccourcie
+   </p>
+   <code>
+      <pre>
+      h2 {
+         font-style: italic;
+         font-weight: bold;
+         font-size: 1.2em;
+         font-family: Arial, sans-serif;
+      }
+      h2 {
+         font : italic bold 1.2em Arial, sans-serif;
+      }
+      </pre>
+   </code>
+   Autres exemples :
+   <code>
+      <pre>
+      /* bordures de 1 pixel d'épaisseur en tirets bleus */
+      border: 1px dashed blue;
+ 
+      /* image de fond unique placée dans le coin supérieur droit */
+      background: url(images/water.jpg) no-repeat top right
+      </pre>
+   </code>
+
+   <h2>1.2	Les fonctions CSS</h2>
+   <p>
+      La valeur d’une propriété peut être définie au moyen d’une fonction, comme le montre l’exemple ci-dessous :
+   </p>
+   <code>
+      <pre>
+      #div1 {
+         background-color:rgb(124,225,194); /* définit une couleur en rouge vert bleu*/
+         width:calc(50% - 100px);   /* calcule une valeur de largeur */
+      }
+      </pre>
+   </code>
+   <p>
+      Cet exemple illustre par ailleurs la syntaxe des commentaires.
+      La liste complète des fonctions CSS est donnée sur cette page.
+   </p>
+   <h1>2	Les sélecteurs CSS</h1>
+   <h2>2.1	Les sélecteurs simples</h2>
+   <p>Il y a 5 façons basiques de sélectionner les éléments auxquels s’appliquent une règle CSS :</p>
+   <ul>
+      <li>Par type d’élément (nomElement) : sélectionne tous les éléments de type nomElement</li>
+      <li>Par classe (.nomClasse) : sélectionne les éléments ayant l’attribut class=nomClasse</li>
+      <li>Par identifiant (#identifiant) : sélectionne l’élément ayant l’attribut id=identifiant</li>
+      <li>Par attribut ([attribut=valeur]) : sélectionne les éléments ayant l’attribut attribut=valeur</li>
+      <li>Par le sélecteur universel (*) : sélectionne tous les éléments</li>
+   </ul>
+   <p>Elles sont illustrées par le code ci-dessous :</p>
+   <table>
+      <tr><th>Code CSS</th><th>Code HTML</th></tr>
+      <tr>
+         <td>
+            <code>
+<pre>
+/* Type d'élément */
+input { border: thin solid red; }
+ 
+/* Classe */
+.SouligneMaj {
+   text-decoration: underline;
+   text-transform: uppercase;
+}
+ 
+/* Classe pour un type d'élément donné */
+p.important { background-color: yellow; }
+ 
+/* Identifiant */
+#DateNais { color: blue; }
+ 
+/* Attribut (les paragraphes qui ont une info-bulle) */
+p[title] { font-style: italic; }
+ 
+/* Universel (tous les élements qui ont une info-bulle) */
+*[title] { font-style: italic; }
+ 
+/* Attribut avec valeur */
+input[type="date"] { background-color: azure; }
+</pre>
+            </code>
+         </td>
+         <td>
+            <code>
+<pre>
+&lt;h1 class="SouligneMaj"&gt;Titre 1&lt;/h1&gt;
+ 
+&lt;div&gt;
+   &lt;label&gt;Nom et prénom&lt;/label&gt;
+   &lt;input type="text"
+          title="Nom et prénom" /&gt;
+&lt;/div&gt;
+ 
+&lt;div&gt;
+   &lt;label id="DateNais"&gt;
+          Date de naissance&lt;/label&gt;
+   &lt;input type="date" /&gt;
+&lt;/div&gt;
+ 
+&lt;p title="L'info-bulle"&gt;Un paragraphe
+avec une info-bulle&lt;/p&gt;
+
+&lt;p class="important"&gt;Un paragraphe important sans info-bulle&lt;/p&gt;
+</pre>
+            </code>
+
+         </td>
+      </tr>
+   </table>
+   <h2>2.2	Les combinateurs</h2>
+   <p>Les combinateurs sont des sélecteurs qui combinent plusieurs sélecteurs. Le tableau ci-dessous, dans lequel A et B sont 2 sélecteurs simples, présente les différentes possibilités :</p>
+   <table>
+      <tr><th>Combinateur</th><th>Description</th></tr>
+      <tr><td>A, B</td><td>Tous les éléments sélectionnés par A et ceux sélectionnés par B</td></tr>
+      <tr><td>A + B</td><td>Tout élément sélectionné par B qui suit immédiatement un élément sélectionné par A à l’intérieur du même parent</td></tr>
+      <tr><td>A ~ B</td><td>Tout élément sélectionné par B situé après un élément sélectionné par A à l’intérieur du même parent</td></tr>
+      <tr><td>A > B</td></td><td>Tout élément sélectionné par B qui est enfant direct d’un élément sélectionné par A</td></tr>
+      <tr><td> A B</td><td>Tout élément sélectionné par B qui est descendant d’un élément sélectionné par A</td></tr>
+   </table>
+   <p>
+      Notez qu’il n’y a pas de combinateur pour sélectionner un élément parent d’un autre, ou qui précède un autre.
+   </p>
+   <p>Quelques exemples :</p>
+   <code>
+      <pre>
+      /* Les titres de niveau 1, 2 et 3 */
+      h1, h2, h3 { ... }
+ 
+      /* Eléments imput qui suivent immédiatement un label */
+      label + input { ... }
+ 
+      /* Eléments span enfants directs d'un paragraphe de classe 'important' */
+      p.important > span { ... }
+ 
+      /* Eléments span enfants directs ou indirects d'un élément de classe 'important' */
+      .important span { ... }
+      </pre>
+   </code>
+   <script>
+      let stats = new Map();
+      stats.set("Paragraphes", document.getElementsByTagName("p").length);
+      stats.set("Titres1", document.getElementsByTagName("h1").length);
+      stats.set("Titres2", document.getElementsByTagName("h2").length);
+      stats.set("Titres3", document.getElementsByTagName("h3").length);
+      stats.set("Codes", document.getElementsByTagName("code").length);
+      stats.set("Tableaux", document.getElementsByTagName("table").length);
+
+      //stats.forEach((v, k, m) => console.log(k + " : " + v));
+
+      // Crée un bouton pour afficher / masquer les stats
+      const btn = document.createElement("button");
+      document.body.appendChild(btn);
+      btn.addEventListener("click", afficherStats);
+
+      // Crée le tableau des stats à partir du dico
+      const tab = document.createElement("table");
+      for (let s of stats) {
+         // Crée une ligne
+         const ligne = document.createElement("tr");
+
+         // Crée les cellules de cette ligne
+         for (let c = 0; c < 2; c++) {
+            let cell = document.createElement("td");
+            cell.textContent = s[c];
+            ligne.appendChild(cell);
+         }
+         /* Autre méthode plus directe avec innerHTML et un gabarit */ 
+         //ligne.innerHTML = `<td>${s[0]}</td><td>${s[1]}</td>`;
+
+         // Ajoute la ligne à la fin du tableau
+         tab.appendChild(ligne);
+      }
+      
+      // Ajoute le tableau à la fin du document
+      document.body.appendChild(tab);
+      //tab.style.visibility = "visible";
+
+      afficherStats();
+
+      // Affichage / masquage des stats et gestion du texte du bouton
+      function afficherStats() {
+         /* En utilisant style.visibility */
+         //tab.style.visibility = (tab.style.visibility == "visible" ? "collapse" : "visible");
+         //btn.textContent = (tab.style.visibility == "visible" ? "Masquer les stats" : "Afficher les stats");
+
+         /* En utilisant classList */
+         tab.classList.toggle("masque");
+         btn.textContent = (tab.classList.contains("masque") ? "Afficher les stats" : "Masquer les stats");
+      }
+   </script>
+</body>
+</html>

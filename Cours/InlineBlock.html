@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <meta charset="utf-8" />
+   <title>Inline et Block</title>
+   <style type="text/css">
+      .p1 {
+         border: 1px solid grey;
+         padding: 0 20px;
+         text-align: justify;
+         line-height: 2em;
+         min-width: 200px;
+         max-width: 300px;
+      }
+
+      span {
+         border: 1px solid blue;
+         padding: 5px;
+         margin: 3px;
+         color: blue;
+      }
+
+      div {
+         border: 1px solid red;
+         padding: 0.8em;
+         margin: 0.2em;
+         color: red;
+      }
+
+      div div {
+         color: blue;
+      }
+
+      table {
+         border-collapse: collapse;
+         width: 50%;
+         margin: 1em 0;
+      }
+
+      td {
+         height: 50px;
+         border: 1px solid;
+         text-align: center; /* Alignement horizontal */
+         vertical-align: bottom; /* Alignement vertical */
+      }
+      .bloc-ligne
+      {
+          display: inline-block;
+          border: 1px solid black;
+          line-height: 3em;
+          width: 20%;
+          text-align:center;
+          margin: 1em;
+      }
+   </style>
+</head>
+<body>
+   <p class="p1">
+      Un paragraphe de texte justifié avec une largeur minimale et une largeur maximale.
+   </p>
+   <div>
+      div contenant 3 spans :
+      <span>span 1</span><span>span 2</span><span>span 3</span>
+   </div>
+   <div style="height:350px;">
+      div contenant 3 divs :
+      <div style="height:30%; width:50%;">div 1</div>
+      <div>div 2</div>
+      <div>div 3</div>
+   </div>
+
+   <!-- A éviter, car va à l'encontre de la nature de l'elt inline -->
+   <span style="display:block; width:200px; height:100px;">
+      Une span transformée en bloc
+   </span>
+
+   <!--div centrée dans la fenêtre et ayant un contenu centré-->
+   <div style="margin:auto; width:50%; line-height:3em; text-align:center;">
+      <!--<img src="Images/4k.jpg" width="100" />-->
+      <span>Une span centrée verticalement et horizontalement dans une div</span>
+   </div>
+
+   <table>
+      <tr><td>la cellule 11</td><td>la cellule 12</td></tr>
+      <tr><td>la cellule 21</td><td>la cellule 22</td></tr>
+   </table>
+
+   <div>
+      <nav class="bloc-ligne">Un menu</nav>
+      <section class="bloc-ligne">Une section</section>
+   </div>
+</body>
+</html>

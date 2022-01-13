@@ -1,0 +1,64 @@
+﻿<!DOCTYPE HTML>
+<html lang="fr">
+<head>
+   <title>Sélecteurs CSS simples</title>
+   <meta charset='utf-8' />
+   <style>
+      /* Type d'élément */
+      input { border: thin solid red; }
+
+      /* Classe */
+      .SouligneMaj {
+         text-decoration: underline;
+         text-transform: uppercase;
+      }
+
+      /* Classe pour un type d'élément donné */
+      p.important { background-color: yellow; }
+
+      /* Identifiant */
+      #DateNais { color: blue; }
+
+      /* Attribut (les paragraphes qui ont une info-bulle) */
+      p[title] { font-style: italic; }
+
+      /* Universel (tous les élements qui ont une info-bulle) */
+      *[title] { font-style: italic; }
+
+      /* Attribut avec valeur */
+      input[type="date"] { background-color: azure; }
+
+
+      /* Les titres de niveau 1, 2 et 3 */
+      h1, h2, h3 {  }
+
+      /* Eléments imput qui suivent immédiatement un label */
+      label + input {  }
+
+      /* Eléments span enfants directs d'un paragraphe de classe 'important' */
+      p.important > span {  }
+
+      /* Eléments span enfants directs ou indirects
+         d'un élément de classe 'important' */
+      .important span {  }
+   </style>
+</head>
+
+<body>
+   <h1 class="SouligneMaj">Titre 1</h1>
+
+   <div>
+      <label>Nom et prénom</label>
+      <input type="text" title="Indiquez ici vos noms et prénom" />
+   </div>
+
+   <div>
+      <label id="DateNais">Date de naissance</label>
+      <input type="date" />
+   </div>
+
+   <p title="L'info-bulle">Un paragraphe avec une info-bulle</p>
+   <p class="important">Un paragraphe important sans info-bulle</p>
+   <!-- et contenant un <span>span</span>-->
+</body>
+</html>

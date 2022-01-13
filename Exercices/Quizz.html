@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <meta charset="utf-8" />
+   <title>Quizz</title>
+   <style>
+      /*body {
+         background-image: url(images/Fleuve.jpg);
+      }*/
+      label {
+         padding-right: 30px;
+      }
+   </style>
+</head>
+<body>
+   <h2>Bienvenue dans ce quizz sur les fleuves de France</h2>
+   <img src="Images/Fleuve.jpg" width="500"/>
+   <form>
+      <h3>1. Classez les fleuves du plus court au plus long en les numérotant de 1 à 5</h3>
+      <div>
+         <input type="text"  id="Garonne" size="1" maxlength="1" pattern="^[1-5]$"/>
+         <label for="Garonne">La Garonne</label>
+         <input type="text" id="Loire" size="1" maxlength="1" pattern="^[1-5]$"/>
+         <label for="Loire">La Loire</label>
+         <input type="text" id="Seine" size="1" maxlength="1" pattern="^[1-5]$"/>
+         <label for="Seine">La Seine</label>
+         <input type="text" id="Rhin" size="1" maxlength="1" pattern="^[1-5]$"/>
+         <label for="Rhone">Le Rhin</label>
+         <input type="text" id="Rhone" size="1" maxlength="1" pattern="^[1-5]$"/>
+         <label for="Rhone">Le Rhône</label>
+      </div>
+      <h3>2. Quel fleuve prend sa source au Mont Gerbier-de-Jonc ?</h3>
+      <div>
+         <input type="radio" id="Garonne" name="Fleuve" value="Garonne" />
+         <label for="Garonne">La Garonne</label>
+         <input type="radio" id="Loire" name="Fleuve" value="Loire" />
+         <label for="Loire">La Loire</label>
+         <input type="radio" id="Seine" name="Fleuve" value="Seine" />
+         <label for="Seine">La Seine</label>
+         <input type="radio" id="Rhin" name="Fleuve" value="Rhin" />
+         <label for="Rhone">Le Rhin</label>
+         <input type="radio" id="Rhone" name="Fleuve" value="Rhone" />
+         <label for="Rhone">Le Rhône</label>
+      </div>
+      <h3>3. Quelles sont les villes traversées par la Seine ?</h3>
+      <div>
+         <input type="checkbox" id="Auxerre" value="Auxerre" />
+         <label for="Auxerre">Auxerre</label>
+         <input type="checkbox" id="LeHavre" value="LeHavre" />
+         <label for="LeHavre">Le Havre</label>
+         <input type="checkbox" id="Paris" value="Paris" />
+         <label for="Paris">Paris</label>
+         <input type="checkbox" id="Rouen" value="Rouen" />
+         <label for="Rouen">Rouen</label>
+      </div>
+      <h3>4. Quel département n'est pas traversé par un fleuve ?</h3>
+      <div>
+         <select id="dept">
+            <option value="0"></option>
+            <option value="1">Ain</option>
+            <option value="9">Ariège</option>
+            <option value="10">Aube</option>
+            <option value="24">Dordogne</option>
+            <option value="58">Nièvre</option>
+         </select>
+      </div>
+      <h3>Entrez votre adresse e-mail pour recevoir le résultat</h3>
+      <div>
+         <input type="email" id="Mail" size="30" required />
+      </div>
+      <div>
+         <p></p>
+         <input type="submit" value="Envoyer" size="20"/>
+      </div>
+   </form>
+</body>
+</html>

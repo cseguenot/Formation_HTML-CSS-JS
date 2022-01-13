@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+
+<html lang="fr" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <meta charset="utf-8" />
+   <title>Tableau en-tête fixe 2</title>
+   <script>
+      function buildTable() {
+         const tbo = document.querySelector("#tab1 tbody");
+         for (let r = 0; r < 50; r++) {
+            const ligne = document.createElement("tr");
+            ligne.innerHTML =
+            `<td><input type="checkbox"> Prénom ${r+1}</td>
+            <td>Nom ${r+1}</td>
+            <td>${10*(r%5+1)}</td>
+            <td>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</td>`;
+            tbo.appendChild(ligne);
+         }
+
+         document.querySelectorAll("#tab1 tfoot tr th")[1].textContent =
+            document.querySelectorAll("#tab1 tbody tr").length + " lignes";
+      }
+   </script>
+   <style>
+      /* -----------------------------------------------------------
+         Styles minimaux pour créer un tableau à en-tête / pied fixe
+      */
+      body {
+         /* Unité de hauteur utilisée pour dimensionner
+            et positionner les elts fixes */
+         --fixed-line-height: 3em;
+         /* Largeur par défaut des tableaux */
+         --default-table-width: 80%;
+      }
+
+      /* Tableau de largeur définie, avec bordures de cellules fusionnées */
+      table.responsive-table {
+         table-layout: fixed;
+         border-collapse: collapse;
+         width: var(--default-table-width);
+         margin: auto; /* Si on veut centrer le tableau dans la page */
+      }
+
+      /* En-tête et pied de tableau fixes
+         Ne pas toucher au corps afin que les lignes s'adaptent à leur contenu
+         NB/ Le positionnement sticky ne permet pas d'afficher l'en-tête sous forme de tableau
+      */
+      thead.fixed-head, tfoot.fixed-foot {
+         display: table; /* Sinon, les cellules sont tassées à gauche */
+         table-layout: fixed;
+         position: fixed;
+         width: calc(var(--default-table-width) - 14px); /* compense le décalage avec le corps */
+         margin: auto; /* Si le tableau est centré dans la page */
+         /*left: 7px;*/ /* Si le tableau est aligné à gauche */
+      }
+
+      /*----------------------------------------
+         Styles à personnaliser dans chaque page */
+
+      /* Position et dimension de l'en-tête et du pied de page */
+      header, footer {
+         background-color: floralwhite;
+         /* Fond opaque pour masquer le contenu qui passe dessous lors du défilement */
+         position: fixed;
+         z-index: 1; /* pour qu'il reste affiché au premier plan */
+         height: var(--fixed-line-height);
+         width: 100%;
+      }
+
+      header {
+         top: 0;
+      }
+
+      /* Position, hauteur et couleur de l'en-tête de tableau */
+      #thead1 {
+         top: var(--fixed-line-height);
+         height: var(--fixed-line-height);
+         background: #ddeeff;
+         /*line-height: 3em;*/
+      }
+
+      /* Position du tableau dans la page (sans compter l'en-tête)
+         Le tableau doit rester positionné de façon relative pour que son corps défile */
+      #table-container {
+         margin-top: calc(2*var(--fixed-line-height));
+         border: 1px dotted red; /* pour comprendre (à supprimer) */
+      }
+
+      /* Position, hauteur et couleur du pied de tableau */
+      #tfoot1 {
+         bottom: var(--fixed-line-height);
+         height: var(--fixed-line-height);
+         background-color: darkgray;
+         color: white;
+         /*line-height: 3em;*/
+      }
+
+      th, td {
+         line-height: 2em; /* Pour centrer le texte verticalement */
+         text-align: left;
+         border-width: 1px 0;
+         border-style: solid;
+         /*padding: 3px;*/
+      }
+
+      footer {
+         bottom: 0;
+      }
+   </style>
+</head>
+<body>
+   <header>
+      <h3>Tableau adaptatif avec en-tête et pied fixes dans la page</h3>
+   </header>
+   <div id="table-container">
+      <table id="tab1" class="responsive-table">
+         <thead id="thead1" class="fixed-head">
+            <tr>
+               <th><input type="checkbox"> Prénom</th>
+               <th>Nom</th>
+               <th>Points</th>
+               <th>Description</th>
+            </tr>
+         </thead>
+         <tbody>
+
+         </tbody>
+         <tfoot id="tfoot1" class="fixed-foot">
+            <tr>
+               <th>Total</th>
+               <th></th>
+               <th></th>
+               <th>Blabla</th>
+            </tr>
+         </tfoot>
+      </table>
+   </div>
+
+   <footer>
+      <p>Pied de page</p>
+   </footer>
+   <script>buildTable()</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formation Bootstrap — Boutique E-commerce</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- CSS only -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
+</head>
+
+<body>
+  <!-- Barre de navigation -->
+  <nav class="navbar fixed-top navbar-expand-lg navbar-dark">
+    <div class="container-lg">
+      <a class="navbar-brand" href="#">Anyshop</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02"
+        aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse ms-5" id="navbarTogglerDemo02">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Accueil</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Produits</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">A propos</a>
+          </li>
+        </ul>
+        <form class="d-flex">
+          <input class="form-control me-2" type="search" placeholder="Recherche" aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">
+            <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-search" fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd"
+                d="M10.442 10.442a1 1 0 0 1 1.415 0l3.85 3.85a1 1 0 0 1-1.414 1.415l-3.85-3.85a1 1 0 0 1 0-1.415z" />
+              <path fill-rule="evenodd"
+                d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Caroussel (d-block w-100 permet aux images de prendre toute la largeur) -->
+  <div id="CarrousselProduits" class="carousel slide" data-bs-ride="carousel">
+    <ol class="carousel-indicators">
+      <li data-bs-target="#CarrousselProduits" data-bs-slide-to="0" class="active"></li>
+      <li data-bs-target="#CarrousselProduits" data-bs-slide-to="1"></li>
+      <li data-bs-target="#CarrousselProduits" data-bs-slide-to="2"></li>
+    </ol>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="images/slider-produit-1.jpg" class="d-block w-100" alt="...">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Le nouvel ordinateur portable de chez Mell</h5>
+          <p>Une puissance inégalable.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images/slider-produit-2.jpg" class="d-block w-100" alt="...">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Les nouveaux VentPods de Pomme</h5>
+          <p>Seulement sur Anyshop.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images/slider-produit-3.jpg" class="d-block w-100" alt="...">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>La reine du jeux-vidéo</h5>
+          <p>Obtenez votre JouerStation 4 aujourd'hui.</p>
+        </div>
+      </div>
+    </div>
+    <a class="carousel-control-prev" href="#CarrousselProduits" role="button" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#CarrousselProduits" role="button" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </a>
+  </div>
+
+  <div class="container-fluid p-0" style="background-color: #e9ecef;">
+
+    <!-- Fil d'ariane -->
+    <div class="container-lg">
+      <nav style="--bs-breadcrumb-divider: '>'; line-height: 3rem;" aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item active">Accueil</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Corps de la page -->
+  <div class="container-lg">
+    <!-- Ligne principale -->
+    <div class="row">
+      <!-- Colonne du menu gauche -->
+      <div class="col-lg-3 d-none d-lg-block">
+          <ul class="list-group">
+            <a class="list-group-item list-group-item-action">Tous</a>
+            <a class="list-group-item list-group-item-action">Ordinateurs</a>
+            <a class="list-group-item list-group-item-action active">Téléphones</a>
+            <a class="list-group-item list-group-item-action">Audio</a>
+          </ul>
+      </div>
+
+      <!-- Colonne des produits -->
+      <div class="col-lg-9 col-12">
+        <!-- h100 sur chaque carte garantit une hauteur uniforme -->
+        <div class="row row-cols-1 row-cols-md-3 gy-4">
+          <div class="col">
+            <div class="card h-100">
+              <img src="images/produit-1.jpg" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title"><a href="#">iPhone 11 Pro Gris</a></h5>
+                <p class="text-muted">799€</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <img src="images/produit-2.jpg" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">iPhone 11 Pro Or</h5>
+                <p class="text-muted">799€</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <img src="images/produit-3.jpg" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">iPhone 11 Pro Blanc</h5>
+                <p class="text-muted">799€</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <img src="images/produit-4.jpg" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">iPhone 11 Pro Rouge</h5>
+                <p class="text-muted">799€</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <img src="images/produit-5.jpg" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">iPhone 11 Pro Blanc</h5>
+                <p class="text-muted">799€</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ligne de pagination -->
+        <div class="row mt-5">
+          <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Précédent</a>
+              </li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#">Suivant</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Pied de page -->
+  <div class="container-fluid footer">
+    <div class="container-lg">
+      <p>Anyshop © 2020 Tous droits réservés</p>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="toast-container d-none d-md-block position-fixed bottom-0 end-0 m-5" id="toastPlacement">
+    <div class="toast">
+      <div class="toast-header">
+        <img src="images/produit-1.jpg" class="rounded me-2" alt="...">
+        <strong class="me-auto">Bientôt hors stock</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">
+        Plus que 4 iPhone 11 Pro Gris en stock. Faites vite !
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW"
+    crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
